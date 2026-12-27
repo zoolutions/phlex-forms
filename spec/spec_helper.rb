@@ -15,6 +15,11 @@ I18n.load_path += Dir[File.expand_path("../config/locales/*.yml", __dir__)]
 I18n.available_locales = %i[en sv de]
 I18n.default_locale = :en
 
+# daisyui raises on a modifier a component does not know in a Rails app's
+# development and test, and only warns elsewhere, so a component that hands on the
+# wrong ones would pass here and raise in a host app.
+DaisyUI.configure { |config| config.unknown_modifiers = :raise }
+
 # Forms::Live needs the reactive verifier (token signing on every render) and
 # the :form_attributes param type its action schema is declared with. The
 # engine does this in a host app; do it here for the live specs.

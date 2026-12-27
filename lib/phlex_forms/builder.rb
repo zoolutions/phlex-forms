@@ -195,6 +195,9 @@ module PhlexForms
     # Dispatch the inner input for `field` based on `as:` / inferred type.
     def render_field_input(fo, name, as, modifiers, choices:, required:, **)
       kind = as || resolve_input_type(name, modifiers)
+      # A positional type (`f.field :avatar, :file`) picked the control; it is not
+      # a variant the control knows.
+      modifiers -= INPUT_TYPE_MODIFIERS
       case kind
       when :select        then render fo.choices_select(choices, *modifiers, required:, **)
       when :textarea      then render fo.textarea(*modifiers, required:, **)
@@ -211,7 +214,7 @@ module PhlexForms
       when :tags          then render fo.tag_field(*modifiers, **)
       else
         type = kind == :datetime ? :"datetime-local" : kind
-        render fo.input(*(modifiers - INPUT_TYPE_MODIFIERS), type:, required:, **)
+        render fo.input(*modifiers, type:, required:, **)
       end
     end
 
