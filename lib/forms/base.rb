@@ -97,7 +97,7 @@ module Forms
       end
     end
 
-    # The hook name `fields` is verified free against Phlex::HTML (phlex 2.4.x)
+    # The hook name `fields` is verified free against Phlex::HTML (phlex 2.4 and 3.1)
     # and this gem (Form defines fields_for/field_object, never fields).
     def fields
       raise NotImplementedError, "#{self.class} must define #fields"

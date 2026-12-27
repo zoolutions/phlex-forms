@@ -16,8 +16,8 @@ theme fallback, plus optional server-truth live validation over
 ## Tech Stack
 
 - **Ruby**: >= 3.4 (aligns with the optional phlex-reactive live integration)
-- **Rendering**: Phlex 2 — components live under `Forms::`, internals under `PhlexForms::`
-- **Styling**: daisyUI via the `daisyui` gem (`~> 2.0`, a hard dependency) — leaf components delegate markup + variants to it, and every component merges classes through `DaisyUI::ClassMerge`
+- **Rendering**: Phlex 2 (2.4.4 or later) and Phlex 3, the same HTML on both — components live under `Forms::`, internals under `PhlexForms::`
+- **Styling**: daisyUI via the `daisyui` gem (`>= 2.3`, `< 3`, a hard dependency) — leaf components delegate markup + variants to it, and every component merges classes through `DaisyUI::ClassMerge`
 - **Type inference**: `PhlexForms::Inference` reads columns / enums / associations / validators
 - **Live validation**: `Forms::Live` over phlex-reactive (soft dependency)
 - **Autoloading**: zeitwerk (two roots: `lib/forms` → `Forms::`, `lib/phlex_forms` → `PhlexForms::`)
@@ -31,11 +31,13 @@ theme fallback, plus optional server-truth live validation over
 1. **NO hardcoded component classes** — leaf components resolve through `PhlexForms::Theme` (role → class), so the same form renders daisy or Plain. Don't reference `Forms::Input` directly where a theme role belongs.
 2. **NO interpolated Tailwind/daisy class strings** — write literal class strings (`"input input-primary"`, never `"input-#{x}"`); the host's Tailwind scanner can't see a built name, so the style never ships.
 3. **NO unguarded model introspection** — every model touch sits behind `respond_to?` guards + a `StandardError` rescue (see `Forms::Field#required?`, `PhlexForms::Inference`), so plain objects / Structs / untyped ActiveModel degrade to the name map. Inference must never require ActiveRecord.
-4. **NO hard dependency on phlex-reactive** — it is soft: `require`-rescue-`LoadError` + Zeitwerk `ignore` of the files that reference it. The gem must boot and render without it. (`daisyui ~> 2.0` IS a hard dependency, for `DaisyUI::ClassMerge`; the Plain theme still emits zero daisy classes.)
+4. **NO hard dependency on phlex-reactive** — it is soft: `require`-rescue-`LoadError` + Zeitwerk `ignore` of the files that reference it. The gem must boot and render without it. (`daisyui` IS a hard dependency, for `DaisyUI::ClassMerge`; the Plain theme still emits zero daisy classes.)
 5. **NO `raw`/`html_safe` on user/model data** — let Phlex escape; only gem-authored trusted markup may bypass it. Field names, choices, values are user-influenced.
 6. **NO caller options silently lost** — in `field`, explicit `as:`/`choices:`/caller kwargs always win over inferred attributes.
 7. **NO manual `gem push`** — release via `bin/release` (patch/minor/major/explicit; wraps `rake release[X.Y.Z]` in `rakelib/release.rake`, which bumps the version file + the `phlex-forms` pin in every tracked lockfile (docs/Gemfile.lock; the gem root `Gemfile.lock` is gitignored, correct for a library gem). The release files are the zoolutions release kit — never edit them here; change docs-kit and `script/release-kit sync`).
 8. **NO hand-rolled class merging** — lean on daisyui's merger (later conflicting classes win). Passing `class:` to a `DaisyUI::*` component? Just pass it (default first): `DaisyUI::Base` merges. Rendering a raw element (`div`/`p`/`form`)? Use `DaisyUI::ClassMerge.merge(default, @options[:class])`. Never add `tailwind_merge`.
+
+9. **NO block to a component's `new`** — Phlex 3 drops it without an error, so content (a textarea's value included) disappears. Render with `render(X.new(args), &)` or `render(X.new(args)) { … }`, parentheses included; a method that returns the component keeps the block with `with_content`. `spec/forms/block_content_spec.rb` covers every component and builder method.
 
 ### Always Do
 1. **TDD**: write tests BEFORE implementation (RED → GREEN → REFACTOR).
@@ -53,8 +55,15 @@ bundle exec rubocop lib spec         # Lint (rubocop -A lib spec to autocorrect)
 bundle exec rake                     # spec + rubocop (the default task)
 ```
 
+That bundle resolves to Phlex 3. The same specs on Phlex 2:
+
+```bash
+BUNDLE_GEMFILE=gemfiles/phlex2.gemfile bundle install
+BUNDLE_GEMFILE=gemfiles/phlex2.gemfile bundle exec rspec
+```
+
 The docs site under `docs/` has its own bundle (Ruby 4.0.5): `cd docs && bin/dev`.
-Ruby floor is **3.4** (the CI matrix is 3.4 + 4.0 + 4.1).
+Ruby floor is **3.4** (the CI matrix is 3.4 + 4.0 + 4.1 on Phlex 3, and 3.4 + 4.1 on Phlex 2).
 
 Command output is condensed by rtk (PreToolUse hook). Write commands in
 hook-rewritable shapes: no `for`/subshell wrappers, no `| head` on rtk-handled
@@ -65,8 +74,8 @@ commands, `bundle exec rubocop` not `bin/rubocop`.
 Facts the `flow` and `ruby-gem` plugin skills act on.
 
 - **Verify:** `bundle exec rubocop lib spec` · `bundle exec rspec` · (`bundle exec rake` runs both). Docs changes: `cd docs && bundle exec rspec && bundle exec rubocop`
-- **Specs:** fast loop `bundle exec rspec <file>`; full suite `bundle exec rspec`; two worktrees at once: yes (no database, no ports)
-- **CI:** required `Specs (Ruby 3.4)`, `Specs (Ruby 4.0)`, `Lint`, `cubic · AI code reviewer`, `conformance / Conformance settings`, `conformance / Conformance (Ruby 4.0)`; not required: `Specs (Ruby 4.1)`; jobs in `main.yml` + `conformance.yml`; full suite on the PR (no merge queue); the docs app has no CI job; failure report none
+- **Specs:** fast loop `bundle exec rspec <file>`; full suite `bundle exec rspec` (Phlex 3) and `BUNDLE_GEMFILE=gemfiles/phlex2.gemfile bundle exec rspec` (Phlex 2); two worktrees at once: yes (no database, no ports)
+- **CI:** required `Specs (Ruby 3.4)`, `Specs (Ruby 4.0)`, `Lint`, `cubic · AI code reviewer`, `conformance / Conformance settings`, `conformance / Conformance (Ruby 4.0)`; not required: `Specs (Ruby 4.1)`, `Specs (Ruby 3.4|4.1, Phlex 2)`; the `Specs (Ruby x)` jobs run on Phlex 3; jobs in `main.yml` + `conformance.yml`; full suite on the PR (no merge queue); the docs app has no CI job; failure report none
 - **Review bot:** cubic
 - **Merge:** squash — `gh pr merge <PR> --squash --delete-branch` (ruleset `main`: squash only, linear history, every review thread resolved, 0 approvals)
 - **PR contract:** `## Summary`, `## Test plan`; exactly one `type` + at least one `area` label (Labels below); before/after screenshots for a rendered-form or `docs/` change
@@ -123,7 +132,7 @@ using daisyUI's CSS? Plain theme. No phlex-reactive? the `live` macro raises a c
 - Model doubles use `build_model` (an anonymous ActiveModel class, `spec/support/model_helpers.rb`) — no database.
 - `Forms::Live` specs are guarded by `if defined?(Phlex::Reactive)` and stub the reply (the endpoint isn't booted); a class-level assertion (`skip_verify_authorized?(:validate)`) guards the one behavior specs can't drive.
 - Aspire to 100% for `PhlexForms::Inference` / `Configuration` / `Theme` — the public API sites depend on.
-- CI: `.github/workflows/main.yml` runs `bundle exec rspec` on Ruby 3.4 + 4.0 + 4.1 for every push to `main` and every PR; lint on 4.0.
+- CI: `.github/workflows/main.yml` runs `bundle exec rspec` on Ruby 3.4 + 4.0 + 4.1 with Phlex 3, and on Ruby 3.4 + 4.1 with Phlex 2 (`gemfiles/phlex2.gemfile`), for every push to `main` and every PR; each job first fails unless it loaded its Phlex major. Lint on 4.0.
 - Cop specs (`spec/rubocop/cops_spec.rb`) run RuboCop against source snippets: the `RawForm` / `LegacyFormMethod` cops flag and autocorrect.
 - Coverage: 80%+ across the gem.
 

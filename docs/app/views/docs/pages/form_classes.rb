@@ -81,6 +81,11 @@ class Views::Docs::Pages::FormClasses < DocsUI::Page
           f.Hidden(:return_to)
         end
       RUBY
+      md <<~'MD'
+        The block belongs to `render`. With braces, add parentheses:
+        `render(UserForm.new(model: @user)) { |f| … }`. Without them Ruby gives
+        the block to `new`, and Phlex 3 drops it without an error.
+      MD
     end
   end
 

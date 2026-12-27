@@ -75,7 +75,7 @@ class Views::Docs::Pages::EscapeHatches < DocsUI::Page
         content:
       MD
       DocsUI::Code(<<~'RUBY')
-        f.field_object(:search).wrapped_input(:primary) do
+        render f.field_object(:search).wrapped_input(:primary) do
           LucideIcon("search", class: "opacity-50")
         end
       RUBY
