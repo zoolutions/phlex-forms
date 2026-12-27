@@ -65,8 +65,8 @@ if defined?(Phlex::Reactive)
         # the hidden tags field is present with the scoped name
         expect(output).to match(/type="hidden"[^>]*name="tagged_post\[tags\]"/)
         # the suggestion + chip behavior is still wired
-        expect(output).to include("click->reactive#tagsPick")
-        expect(output).to include("keydown.enter->reactive#tagsAdd")
+        expect(output).to include("click-&gt;reactive#tagsPick")
+        expect(output).to include("keydown.enter-&gt;reactive#tagsAdd")
       end
     end
 

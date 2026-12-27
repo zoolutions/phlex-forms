@@ -299,13 +299,13 @@ describe "Forms components" do
       # Without this, the coordinator connects but onSubmit is never invoked, so
       # submitting an invalid form is not blocked client-side.
       output = render_form(partner, validate: true, &:submit)
-      expect(output).to include("submit->validations--form#onSubmit")
+      expect(output).to include("submit-&gt;validations--form#onSubmit")
     end
 
     it "preserves a caller-supplied data-action alongside the coordinator action" do
       output = render_form(partner, validate: true, data: { action: "click->thing#go" }, &:submit)
-      expect(output).to include("click->thing#go")
-      expect(output).to include("submit->validations--form#onSubmit")
+      expect(output).to include("click-&gt;thing#go")
+      expect(output).to include("submit-&gt;validations--form#onSubmit")
     end
 
     it "wires per-field validator controllers from the model" do

@@ -54,7 +54,7 @@ bundle exec rake                     # spec + rubocop (the default task)
 ```
 
 The docs site under `docs/` has its own bundle (Ruby 4.0.5): `cd docs && bin/dev`.
-Ruby floor is **3.4** (the CI matrix is 3.4 + 4.0).
+Ruby floor is **3.4** (the CI matrix is 3.4 + 4.0 + 4.1).
 
 Command output is condensed by rtk (PreToolUse hook). Write commands in
 hook-rewritable shapes: no `for`/subshell wrappers, no `| head` on rtk-handled
@@ -66,7 +66,7 @@ Facts the `flow` and `ruby-gem` plugin skills act on.
 
 - **Verify:** `bundle exec rubocop lib spec` · `bundle exec rspec` · (`bundle exec rake` runs both). Docs changes: `cd docs && bundle exec rspec && bundle exec rubocop`
 - **Specs:** fast loop `bundle exec rspec <file>`; full suite `bundle exec rspec`; two worktrees at once: yes (no database, no ports)
-- **CI:** required `Specs (Ruby 3.4)`, `Specs (Ruby 4.0)`, `Lint`, `cubic · AI code reviewer`, `conformance / Conformance settings`, `conformance / Conformance (Ruby 4.0)`; jobs in `main.yml` + `conformance.yml`; full suite on the PR (no merge queue); the docs app has no CI job; failure report none
+- **CI:** required `Specs (Ruby 3.4)`, `Specs (Ruby 4.0)`, `Lint`, `cubic · AI code reviewer`, `conformance / Conformance settings`, `conformance / Conformance (Ruby 4.0)`; not required: `Specs (Ruby 4.1)`; jobs in `main.yml` + `conformance.yml`; full suite on the PR (no merge queue); the docs app has no CI job; failure report none
 - **Review bot:** cubic
 - **Merge:** squash — `gh pr merge <PR> --squash --delete-branch` (ruleset `main`: squash only, linear history, every review thread resolved, 0 approvals)
 - **PR contract:** `## Summary`, `## Test plan`; exactly one `type` + at least one `area` label (Labels below); before/after screenshots for a rendered-form or `docs/` change
@@ -123,7 +123,7 @@ using daisyUI's CSS? Plain theme. No phlex-reactive? the `live` macro raises a c
 - Model doubles use `build_model` (an anonymous ActiveModel class, `spec/support/model_helpers.rb`) — no database.
 - `Forms::Live` specs are guarded by `if defined?(Phlex::Reactive)` and stub the reply (the endpoint isn't booted); a class-level assertion (`skip_verify_authorized?(:validate)`) guards the one behavior specs can't drive.
 - Aspire to 100% for `PhlexForms::Inference` / `Configuration` / `Theme` — the public API sites depend on.
-- CI: `.github/workflows/main.yml` runs `bundle exec rspec` on Ruby 3.4 + 4.0 for every push to `main` and every PR; lint on 4.0.
+- CI: `.github/workflows/main.yml` runs `bundle exec rspec` on Ruby 3.4 + 4.0 + 4.1 for every push to `main` and every PR; lint on 4.0.
 - Cop specs (`spec/rubocop/cops_spec.rb`) run RuboCop against source snippets: the `RawForm` / `LegacyFormMethod` cops flag and autocorrect.
 - Coverage: 80%+ across the gem.
 

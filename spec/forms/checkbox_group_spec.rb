@@ -147,14 +147,14 @@ describe "checkbox_group (issue #9)" do
 
       it "escapes the attribute delimiter in a passed-through aria-label (no breakout)" do
         # Phlex escapes the quote delimiter (&quot;) so a value can't break out of
-        # the attribute; < / > are inert inside a quoted attribute value, so the
+        # the attribute, and < / > (&lt; / &gt;, since Phlex 2.4.2), so the
         # <script> text stays trapped as an attribute value, never a new element.
         output = render_form(user) do |f|
           f.checkbox_group(:tag_ids, collection, value: :id, label: :name,
             aria: { label: '"><script>x' })
         end
 
-        expect(output).to include('aria-label="&quot;><script>x"')
+        expect(output).to include('aria-label="&quot;&gt;&lt;script&gt;x"')
         # The dangerous form — an unescaped quote that closes the attribute and
         # opens a real <script> element — must NOT appear.
         expect(output).not_to include('aria-label=""><script>x')
