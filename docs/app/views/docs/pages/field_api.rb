@@ -47,7 +47,7 @@ class Views::Docs::Pages::FieldApi < DocsUI::Page
         [
           [ [ :code, "label:" ], "Label text. Defaults to the model's humanized attribute name. label: false omits the label." ],
           [ [ :code, "hint:" ], "Help text shown beneath the field when there is no error." ],
-          [ [ :code, "as:" ], "Override the control: :select, :textarea, :toggle, :checkbox, :file, :radio, :hidden, :rich_textarea, or any text-like type." ],
+          [ [ :code, "as:" ], "Override the control: :select, :textarea, :toggle, :checkbox, :file, :hidden, :rich_textarea, or any text-like type. For radio buttons, call f.Radio(:plan, \"pro\") once per value." ],
           [ [ :code, "required:" ], "Force the required flag. Otherwise inferred from the model's unconditional presence validators." ],
           [ [ :code, "choices:" ], "Choices for a select — implies as: :select when given. Pairs, flat values, or a Hash (optgroups)." ],
           [ [ :code, "validate:" ], "Client-side validation override: false opts out, a Hash gives explicit rules. See Client-side validation." ]
