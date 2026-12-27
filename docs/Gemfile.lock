@@ -3,9 +3,9 @@ PATH
   specs:
     phlex-forms (0.6.0)
       activesupport (>= 7.0, < 9)
-      daisyui (~> 2.0)
-      glyphs (>= 0.2.0, < 1)
-      phlex (~> 2.0, >= 2.0.0)
+      daisyui (>= 2.3, < 3)
+      glyphs (>= 1.0, < 2)
+      phlex (>= 2.4.4, < 4)
       zeitwerk (~> 2.6)
 
 GEM
@@ -107,8 +107,8 @@ GEM
     concurrent-ruby (1.3.8)
     connection_pool (3.0.2)
     crass (1.0.7)
-    daisyui (2.0.0)
-      phlex (~> 2.0, >= 2.0.0)
+    daisyui (2.3.0)
+      phlex (>= 2.4.4, < 4)
       zeitwerk (~> 2.6, >= 2.6.2)
     date (3.5.1)
     debug (1.11.1)
@@ -127,8 +127,8 @@ GEM
     erubi (1.13.1)
     globalid (1.4.0)
       activesupport (>= 6.1)
-    glyphs (0.2.4)
-      phlex (~> 2.0)
+    glyphs (1.0.0)
+      phlex (>= 2.0, < 4)
       rails_icons (~> 1.2)
       zeitwerk (~> 2.6)
     hana (1.3.7)
@@ -201,7 +201,7 @@ GEM
     parser (3.3.12.0)
       ast (~> 2.4.1)
       racc
-    phlex (2.4.1)
+    phlex (2.4.4)
       refract (~> 1.0)
       zeitwerk (~> 2.7)
     phlex-rails (2.4.0)
@@ -431,7 +431,7 @@ CHECKSUMS
   concurrent-ruby (1.3.8) sha256=b2f1be836e968ccc78ccfce277ea79c72a88633f22306782c16ff23fb415d1e1
   connection_pool (3.0.2) sha256=33fff5ba71a12d2aa26cb72b1db8bba2a1a01823559fb01d29eb74c286e62e0a
   crass (1.0.7) sha256=94868719948664c89ddcaf0a37c65048413dfcb1c869470a5f7a7ceb5390b295
-  daisyui (2.0.0) sha256=1ee2afec50482e90e51210523f7343826b471d87714e9f44c1cf7a6e1030517c
+  daisyui (2.3.0) sha256=62cf3d0715cc8749be521eb350a6a31bcd396e9c7c3dc7b08850d314d0b14bee
   date (3.5.1) sha256=750d06384d7b9c15d562c76291407d89e368dda4d4fff957eb94962d325a0dc0
   debug (1.11.1) sha256=2e0b0ac6119f2207a6f8ac7d4a73ca8eb4e440f64da0a3136c30343146e952b6
   docs-kit (1.2.1) sha256=84e92fdb6557236ef4c7380dfbf1cfeb25a617dc350ea476e2f8885427104d86
@@ -439,7 +439,7 @@ CHECKSUMS
   erb (6.0.7) sha256=c5ca6dc25b0ef974a44dc8f59fe847577122483b1968a38dec305c60bf91ee92
   erubi (1.13.1) sha256=a082103b0885dbc5ecf1172fede897f9ebdb745a4b97a5e8dc63953db1ee4ad9
   globalid (1.4.0) sha256=037f12fbf1d9d7a014d501c2d5c77356fd4ddd96d7a7991d6700bba96706f427
-  glyphs (0.2.4) sha256=b9b619b38500611b6d01c6d0bda262d9265ef69b0bcacef5261993319c958d98
+  glyphs (1.0.0) sha256=79268da6b18dba7d1afbcf9162e2ee6fa1026b81dac470c1531584f72279024b
   hana (1.3.7) sha256=5425db42d651fea08859811c29d20446f16af196308162894db208cac5ce9b0d
   i18n (1.15.2) sha256=00f9eb62412fe593b2a65a97daa75300d37abb8f7202ec748e94b6d46a9dd1b5
   icons (0.9.0) sha256=128365c3414a1b76de4ea1913ef9190163fec1f8c701fa9a37fa301c04f4c9dc
@@ -472,7 +472,7 @@ CHECKSUMS
   nokogiri (1.19.4-x86_64-linux-musl) sha256=17dfb7c1fa194ae02fbf7c51a7afc8d278045ab3fdacfd86f91d02d7b274470b
   parallel (2.2.0) sha256=e1059c5fd7b649558a0aec38a769f06a42942bdb40503d005a59c352fe011cd8
   parser (3.3.12.0) sha256=21a6d7f755d5a24dfbdc6e6b772e4e879a52e7631a88bc5a3a134606052c9828
-  phlex (2.4.1) sha256=e596717fbfe38b5271840266758779ebe75092e02629f0c170287e6290a70b12
+  phlex (2.4.4) sha256=c87725412afdb8fad4b4b24dc6cbd9aba42a8585e780226cd22fb47d0c0785a3
   phlex-forms (0.6.0)
   phlex-rails (2.4.0) sha256=2bcddbd488681acb25753bab1887d3ac150e644244ff8ba307f2171a4d0195f5
   phlex-reactive (0.13.3) sha256=532821b89cf4febb595db07704886d9e0768f107079101493970e71e69179035
