@@ -39,7 +39,7 @@ describe Forms::Live do
       expect(output).to include('id="new_live_user"')
       expect(output).to include('data-controller="reactive"')
       expect(output).to include("data-reactive-token-value=")
-      expect(output).to include('data-action="input->reactive#dispatch"')
+      expect(output).to include('data-action="input-&gt;reactive#dispatch"')
       expect(output).to include('data-reactive-action-param="validate"')
       expect(output).to include('data-reactive-debounce-param="300"')
     end
@@ -47,7 +47,7 @@ describe Forms::Live do
     it "wires each input with a blur trigger carrying its _touch param" do
       output = form_class.new(model: model_class.new).call
 
-      expect(output).to include("blur->reactive#dispatch")
+      expect(output).to include("blur-&gt;reactive#dispatch")
       expect(output).to match(/_touch.{0,20}email/)
       expect(output).to match(/_touch.{0,20}password_confirmation/)
     end

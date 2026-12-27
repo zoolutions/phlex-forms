@@ -76,7 +76,7 @@ if defined?(Phlex::Reactive)
         expect(output).to include("data-reactive-tag-text") # valueless boolean attr
         # the remove button wires the client tagsRemove action + the per-chip tag
         # param (reactive_tags_remove helper, phlex-reactive 0.11.4 contract)
-        expect(output).to include("click->reactive#tagsRemove")
+        expect(output).to include("click-&gt;reactive#tagsRemove")
         expect(output).to include('data-reactive-tag-param="Ruby"')
         expect(output).to include('data-reactive-tag-param="Rails"')
       end
@@ -84,7 +84,7 @@ if defined?(Phlex::Reactive)
       it "renders a chip <template> whose remove button omits the tag param (client fills per clone)" do
         template = output[%r{<template[^>]*>.*?</template>}m]
         expect(template).to include("data-reactive-tag-text")
-        expect(template).to include("click->reactive#tagsRemove")
+        expect(template).to include("click-&gt;reactive#tagsRemove")
         # the prototype's remove button carries the action but NO resolved tag —
         # the client sets data-reactive-tag-param per cloned chip
         expect(template).not_to include("data-reactive-tag-param=")
@@ -116,12 +116,12 @@ if defined?(Phlex::Reactive)
         # reactive_tags_option helper: role=option (so filter/listnav see it),
         # forced type=button (never submits), the tagsPick action + tag param
         expect(output).to include('role="option"')
-        expect(output).to include("click->reactive#tagsPick")
+        expect(output).to include("click-&gt;reactive#tagsPick")
         expect(output).to include('data-reactive-tag-param="Postgres"')
       end
 
       it "adds free text on Enter via the query input (tagsAdd mixed after listnav)" do
-        expect(output).to include("keydown.enter->reactive#tagsAdd")
+        expect(output).to include("keydown.enter-&gt;reactive#tagsAdd")
       end
 
       context "when suggestions is a Hash of tag => haystack (synonyms the filter matches)" do
