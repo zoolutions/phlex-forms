@@ -21,7 +21,9 @@ module Forms
     end
 
     def view_template
-      render DaisyUI::Textarea.new(*daisy_modifiers, rows: @rows, **binding_attributes) { @value }
+      # The parentheses matter: without them the block goes to `new`, and Phlex 3
+      # drops it, so the field renders empty and a save wipes the value.
+      render(DaisyUI::Textarea.new(*daisy_modifiers, rows: @rows, **binding_attributes)) { @value }
     end
   end
 end

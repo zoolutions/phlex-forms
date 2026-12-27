@@ -5,7 +5,7 @@ module Forms
   # wrapper that owns the visual styling, with leading/trailing content (icons,
   # kbd hints, a text prefix) rendered as siblings of a bare `<input>`.
   #
-  #   f.field(:search).wrapped_input(:primary) do
+  #   render f[:search].wrapped_input(:primary) do
   #     _lucide("search")             # or any leading content
   #   end
   #

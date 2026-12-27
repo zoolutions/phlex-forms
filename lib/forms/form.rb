@@ -75,7 +75,7 @@ module Forms
     alias [] field_object # `f[:email].hidden` — Rails form-builder-style access
 
     def submit(*, **, &)
-      render theme[:submit].new(*, model: @model, **, &)
+      render(theme[:submit].new(*, model: @model, **), &)
     end
 
     def rich_textarea(name, *modifiers, **, &)

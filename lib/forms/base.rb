@@ -19,7 +19,7 @@ module Forms
   #
   # A render-time block appends after the declared fields:
   #
-  #   render UserForm.new(model: @user) { |f| f.Hidden(:token) }
+  #   render(UserForm.new(model: @user)) { |f| f.Hidden(:token) }
   class Base < Form
     class << self
       # Class-level defaults, inherited and merged down the subclass chain

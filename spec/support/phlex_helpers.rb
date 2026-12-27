@@ -4,7 +4,7 @@
 # so bare kit helpers (Form, Input, Submit, ...) resolve exactly as they do in a
 # host app that `include Forms`.
 #
-# Phlex 2 delivers a component's block to `view_template` via `yield` (not a
+# Phlex delivers a component's block to `view_template` via `yield` (not a
 # block captured in `initialize`), so the context yields to the given block and
 # runs it in its own scope.
 module PhlexHelpers
