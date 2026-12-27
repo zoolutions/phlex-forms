@@ -19,8 +19,9 @@ module Forms
       Forms::CollectionCheckBox.new(name: @name, id: @id, value: @value, checked: @checked, **options)
     end
 
-    def label(options = {}, &)
-      Forms::CollectionLabel.new(for_id: @id, text: @text, **options, &)
+    def label(options = {}, &block)
+      label = Forms::CollectionLabel.new(for_id: @id, text: @text, **options)
+      block ? label.with_content(&block) : label
     end
   end
 end

@@ -79,9 +79,11 @@ RSpec.describe "phlex-forms inside a non-main Ractor" do
     end
   end
 
+  # Phlex 3 renders on any Ractor, so there this must pass.
   context "when rendering a field",
-    pending: "Phlex reads its non-shareable Phlex::ATTRIBUTE_CACHE constant on every element " \
-             "with attributes; a per-Ractor cache is pending upstream (yippee-fun/phlex#1055)" do
+    pending: Phlex::VERSION.start_with?("2.") &&
+             "Phlex 2 reads its non-shareable Phlex::ATTRIBUTE_CACHE constant on every element " \
+             "with attributes (yippee-fun/phlex#1055)" do
     let(:subject_call) do
       lambda do
         user = RactorCanary::User.new(email: "ada@example.com")

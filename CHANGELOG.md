@@ -7,9 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-27
+
+### Upgrading to 1.0
+
+- **Phlex 2.4.4 is the oldest supported Phlex** (was 2.0.0), with daisyui 2.3
+  and glyphs 1.0. An app may stay on Phlex 2 or move to Phlex 3; the HTML is
+  the same on both. Phlex 2.4.2 and later write `>` in an attribute value as
+  `&gt;`, which a browser reads the same.
+- **On Phlex 3, give a block to `render`, never to `new`.** Phlex 3 drops a
+  block given to `new` without an error. Write
+  `render(UserForm.new(model: @user)) { |f| … }` or `do … end`, not
+  `render UserForm.new(model: @user) { |f| … }`. The builder methods
+  (`f.Control`, `f.Label`, `f.submit`, `f[:name].wrapped_input`, …) take their
+  block as before.
+
 ### Added
 
+- **Phlex 3 is supported, next to Phlex 2**: the gemspec takes phlex
+  `>= 2.4.4`, `< 4`, and CI runs the specs on both. Textarea values and the
+  blocks of labels, controls, wrapped inputs and submit buttons, which Phlex 3
+  would have dropped, render on both.
 - **Ruby 4.1 is supported**: the specs run on it in CI and before a release.
+
+### Changed
+
+- Requires daisyui `>= 2.3`, `< 3` and glyphs `>= 1.0`, `< 2`, the first
+  releases that support Phlex 3.
+
+### Fixed
+
+- **`collection_check_boxes`' `b.label { … }` renders its block.** The block was
+  ignored and the item's text rendered instead.
 
 ## [0.6.0] - 2026-11-13
 

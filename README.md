@@ -45,6 +45,9 @@ gem "phlex-forms"
 gem "phlex-reactive" # optional — the `live` server-truth validation
 ```
 
+Needs Ruby 3.4 or later, and Phlex 2 (2.4.4 or later) or Phlex 3. The HTML is
+the same on both.
+
 phlex-forms exposes its components under the `Forms::` namespace as a
 [Phlex::Kit](https://www.phlex.fun/kits.html). Include it wherever you render
 components (typically your `ApplicationComponent` / base view):
@@ -77,8 +80,12 @@ class UserForm < ApplicationForm
 end
 
 render UserForm.new(model: @user)                    # instance args win
-render UserForm.new(model: @user) { |f| f.Hidden(:token) }  # appends after fields
+render(UserForm.new(model: @user)) { |f| f.Hidden(:token) }  # appends after fields
 ```
+
+Pass the block to `render`, with the parentheses above or as `do … end`. In
+`render UserForm.new(…) { … }` Ruby gives it to `new`, and Phlex 3 drops it
+without an error.
 
 ## The `field` API
 
@@ -248,7 +255,7 @@ end
 Icons inside a field (daisyui v5 `<label class="input">` pattern):
 
 ```ruby
-f.field(:search).wrapped_input(:primary) do
+render f[:search].wrapped_input(:primary) do
   LucideIcon("search", class: "opacity-50")
 end
 ```
@@ -507,9 +514,9 @@ inherit_gem:
 
 ## Dependencies
 
-- Hard: `phlex` (~> 2.0), `activesupport`, `zeitwerk`, `glyphs`.
-- Soft: `daisyui` (the daisy theme — without it the Plain theme is the
-  default), `phlex-reactive` (the `live` macro).
+- Hard: `phlex` (>= 2.4.4, < 4), `daisyui` (>= 2.3, < 3), `glyphs` (>= 1.0, < 2),
+  `activesupport`, `zeitwerk`.
+- Soft: `phlex-reactive` (the `live` macro and tag fields).
 - JS peers: `@hotwired/stimulus` (client validation fallback), `choices.js`
   (only for `searchable: true` selects).
 

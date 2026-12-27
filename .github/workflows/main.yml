@@ -37,5 +37,32 @@ jobs:
         with:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
+      - name: The bundle has Phlex 3
+        run: bundle exec ruby -e 'require "phlex"; puts Phlex::VERSION; abort "expected Phlex 3" unless Phlex::VERSION.start_with?("3.")'
+      - name: Run specs
+        run: bundle exec rspec
+
+  # The gemspec takes Phlex 2 and 3. Gemfile resolves to the newest, so the jobs
+  # above run on Phlex 3; these run the same specs on Phlex 2.
+  gem-test-phlex2:
+    runs-on: ubuntu-26.04
+    name: Specs (Ruby ${{ matrix.ruby }}, Phlex 2)
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby:
+          - "3.4"
+          - "4.1"
+    env:
+      BUNDLE_GEMFILE: ${{ github.workspace }}/gemfiles/phlex2.gemfile
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+      - name: The bundle has Phlex 2
+        run: bundle exec ruby -e 'require "phlex"; puts Phlex::VERSION; abort "expected Phlex 2" unless Phlex::VERSION.start_with?("2.")'
       - name: Run specs
         run: bundle exec rspec

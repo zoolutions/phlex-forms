@@ -29,7 +29,7 @@ module Forms
     end
 
     def view_template(&)
-      render DaisyUI::Input.new(*daisy_modifiers, type: @type, value: @value.to_s, **binding_attributes, &)
+      render(DaisyUI::Input.new(*daisy_modifiers, type: @type, value: @value.to_s, **binding_attributes), &)
     end
   end
 end

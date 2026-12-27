@@ -61,7 +61,7 @@ module Forms
     # daisyui v5 "icon/text inside the field" wrapper. The block renders the
     # leading content (icon, prefix); the bare input is wired to this field.
     def wrapped_input(*modifiers, type: :text, **, &)
-      theme[:wrapped_input].new(*modifiers, type:, **field_attributes.except(:error), error: invalid?, **, &)
+      with_content(theme[:wrapped_input].new(*modifiers, type:, **field_attributes.except(:error), error: invalid?, **), &)
     end
 
     def file(*modifiers, **)
@@ -153,11 +153,11 @@ module Forms
     end
 
     def label(text = nil, *modifiers, **, &block)
-      theme[:label].new(*modifiers, text: text || (block ? nil : field_label), for: field_id, **, &block)
+      with_content(theme[:label].new(*modifiers, text: text || (block ? nil : field_label), for: field_id, **), &block)
     end
 
     def control(label: nil, hint: nil, required: false, **, &)
-      theme[:control].new(label:, hint:, error: field_error_message, for: field_id, required:, **, &)
+      with_content(theme[:control].new(label:, hint:, error: field_error_message, for: field_id, required:, **), &)
     end
 
     # --- derived metadata ---
@@ -232,6 +232,12 @@ module Forms
     end
 
     private
+
+    # These builders return the component for the caller to render, so it has to
+    # keep the block itself: Phlex 3 drops a block given to `new`.
+    def with_content(component, &block)
+      block ? component.with_content(&block) : component
+    end
 
     def theme
       @theme ||= @form.respond_to?(:theme) ? @form.theme : PhlexForms::Theme.resolve(nil)
