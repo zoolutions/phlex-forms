@@ -81,7 +81,7 @@ RSpec.describe "phlex-forms inside a non-main Ractor" do
 
   # Phlex 3 renders on any Ractor, so there this must pass.
   context "when rendering a field",
-    pending: (Gem::Version.new(Phlex::VERSION) < Gem::Version.new("3")) &&
+    pending: Phlex::VERSION.start_with?("2.") &&
              "Phlex 2 reads its non-shareable Phlex::ATTRIBUTE_CACHE constant on every element " \
              "with attributes (yippee-fun/phlex#1055)" do
     let(:subject_call) do

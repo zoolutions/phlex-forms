@@ -45,7 +45,7 @@ gem "phlex-forms"
 gem "phlex-reactive" # optional — the `live` server-truth validation
 ```
 
-Needs Ruby 3.4 or later and Phlex 2.4.4 or later, Phlex 3 included. The HTML is
+Needs Ruby 3.4 or later, and Phlex 2 (2.4.4 or later) or Phlex 3. The HTML is
 the same on both.
 
 phlex-forms exposes its components under the `Forms::` namespace as a

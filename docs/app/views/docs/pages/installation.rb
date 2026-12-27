@@ -24,12 +24,11 @@ class Views::Docs::Pages::Installation < DocsUI::Page
         gem "phlex-reactive" # optional — `live` server-truth validation
       RUBY
       md <<~'MD'
-        phlex-forms needs Ruby 3.4 or later and works with Phlex 2.4.4 and
-        later, Phlex 3 included. Hard dependencies are `phlex >= 2.4.4, < 4`,
+        phlex-forms needs Ruby 3.4 or later, and Phlex 2 (2.4.4 or later) or
+        Phlex 3. Hard dependencies are `phlex >= 2.4.4, < 4`,
         `daisyui >= 2.3, < 3`, `glyphs >= 1.0, < 2`, `activesupport`, and
-        `zeitwerk`. The daisy theme is the
-        default; switch to the [Plain theme](/docs/theming) for unstyled
-        semantic HTML. `phlex-reactive` is **soft**: it only gates the
+        `zeitwerk`. The daisy theme is the default; switch to the
+        [Plain theme](/docs/theming) for unstyled semantic HTML. `phlex-reactive` is **soft**: it only gates the
         [`live` macro](/docs/live-validation).
       MD
     end
