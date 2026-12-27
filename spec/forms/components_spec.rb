@@ -51,6 +51,19 @@ describe "Forms components" do
       end
     end
 
+    it "lets an explicit as: win over a positional type" do
+      choices = [%w[Mr mr], %w[Ms ms]]
+      both = render_form(user) { |f| f.field(:avatar, :email, as: :select, choices:) }
+
+      expect(both).to eq(render_form(user) { |f| f.field(:avatar, as: :select, choices:) })
+    end
+
+    [Forms::Label, Forms::Plain::Label].each do |label|
+      it "raises when #{label} gets its text as a positional argument" do
+        expect { label.new("Photo", for: "user_avatar") }.to raise_error(ArgumentError, /text:/)
+      end
+    end
+
     it "still reports a variant the control does not have" do
       expect { render_form(user) { |f| f.field(:avatar, :primray, as: :file) } }
         .to raise_error(DaisyUI::UnknownModifierError)

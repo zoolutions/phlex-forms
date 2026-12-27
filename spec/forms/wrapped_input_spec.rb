@@ -33,6 +33,15 @@ RSpec.describe "Wrapped input" do
     expect(wrapper_classes(wrapped(:primary, :lg, :ghost))).to eq(input_classes(bare(:primary, :lg, :ghost)))
   end
 
+  [{ md: :lg }, { sm: %i[sm primary], lg: :xl }, { md: true }].each do |responsive|
+    it "gives the label the responsive classes a bare input gets for #{responsive}" do
+      output = wrapped(:primary, responsive:)
+
+      expect(wrapper_classes(output)).to eq(input_classes(bare(:primary, responsive:)))
+      expect(output).not_to include("responsive")
+    end
+  end
+
   it "keeps the markup without variants" do
     expect(wrapped).to include(
       '<label class="input w-full"><input type="text" name="user[email]" id="user_email" value="" class="grow"></label>'
@@ -91,6 +100,10 @@ RSpec.describe "Wrapped input" do
     it "accepts and ignores the variants" do
       expect(plain(:primary, :lg, full_width: false)).to eq(plain)
       expect(plain).not_to include("class=")
+    end
+
+    it "accepts and ignores responsive variants" do
+      expect(plain(responsive: { md: :lg })).to eq(plain)
     end
 
     it "flags an invalid field with aria-invalid only" do

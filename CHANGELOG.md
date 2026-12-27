@@ -17,9 +17,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   went to daisyui's label component, which has none of them: the classes were
   missing in every release, and with daisyui 2.0.2 or later the call raised
   `DaisyUI::UnknownModifierError` in a Rails app's development and test.
-  `full_width: false` now works on it too.
+  `full_width: false` and `responsive:` now work on it too. The label is now a
+  `DaisyUI::Input`: a modifier an app registered for `DaisyUI::Label` to use here
+  must be registered for `DaisyUI::Input` instead.
 - **`f.field :avatar, :file` no longer raises.** The positional type was also
-  handed to the file input as a variant.
+  handed to the file input as a variant. A positional type is now never handed on
+  as a variant, whatever the control: next to an explicit `as:`, `as:` wins.
 - **`f.Label(:email, "Email", :primary)` no longer raises `ArgumentError`.** The
   label accepts and ignores variants, in both themes; daisyUI's label has none.
 

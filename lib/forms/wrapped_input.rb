@@ -12,13 +12,14 @@ module Forms
   # The yielded block renders *before* the input (leading slot); pass `trailing:`
   # for content after it. The input itself is bare (no `input` class) since the
   # wrapping label carries it — this is the daisyui v5 convention. The label is a
-  # DaisyUI::Input rendered as a <label>, so it takes the variants of Forms::Input.
+  # DaisyUI::Input rendered as a <label>, so it takes the positional
+  # variants and the `responsive:` option of Forms::Input.
   class WrappedInput < Phlex::HTML
     include PhlexForms::DelegatedField
 
     def initialize(*modifiers, type: "text", name: nil, id: nil, value: nil,
                    placeholder: nil, error: false, disabled: false, required: false,
-                   trailing: nil, full_width: true, **attributes)
+                   trailing: nil, full_width: true, responsive: nil, **attributes)
       @modifiers = normalize_modifiers(modifiers)
       @type = type
       @name = name
@@ -30,12 +31,13 @@ module Forms
       @required = required
       @trailing = trailing
       @full_width = full_width
+      @responsive = responsive
       @attributes = attributes
       super()
     end
 
     def view_template(&leading)
-      render DaisyUI::Input.new(*daisy_modifiers, as: :label, class: width_class) do
+      render DaisyUI::Input.new(*daisy_modifiers, as: :label, responsive: @responsive, class: width_class) do
         leading&.call
         input(**bare_input_attributes)
         render_trailing
