@@ -5,10 +5,12 @@ module Forms
   # with an optional required marker. A block, when given, is yielded directly
   # inside the `<label>` so checkboxes/toggles can nest as direct children.
   #
+  # Variants are accepted and ignored: daisyUI's label has none.
+  #
   # For the daisyui v5 "text/icon inside the field" wrapper (<label class="input">
   # {span.label}{input}), use Forms::WrappedInput instead.
   class Label < Phlex::HTML
-    def initialize(text: nil, for: nil, required: false, **attributes)
+    def initialize(*, text: nil, for: nil, required: false, **attributes)
       @text = text
       @for = grab(for:)
       @required = required

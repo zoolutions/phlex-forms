@@ -27,6 +27,36 @@ describe "Forms components" do
     end
   end
 
+  describe "positional symbols a component has no variant for" do
+    let(:user) { build_model(:user, avatar: nil) }
+
+    %i[daisy plain].each do |theme|
+      it "renders a file field asked for by a positional type (#{theme})" do
+        positional = render_form(user, theme:) { |f| f.field(:avatar, :file) }
+
+        expect(positional).to include('type="file"')
+        expect(positional).to eq(render_form(user, theme:) { |f| f.field(:avatar, as: :file) })
+      end
+
+      it "keeps the variants next to a positional file type (#{theme})" do
+        positional = render_form(user, theme:) { |f| f.field(:avatar, :file, :primary, :sm) }
+
+        expect(positional).to eq(render_form(user, theme:) { |f| f.field(:avatar, :primary, :sm, as: :file) })
+      end
+
+      it "accepts and ignores variants on a label, which has none (#{theme})" do
+        plain_label = render_form(user, theme:) { |f| f.Label(:avatar, "Photo") }
+
+        expect(render_form(user, theme:) { |f| f.Label(:avatar, "Photo", :primary) }).to eq(plain_label)
+      end
+    end
+
+    it "still reports a variant the control does not have" do
+      expect { render_form(user) { |f| f.field(:avatar, :primray, as: :file) } }
+        .to raise_error(DaisyUI::UnknownModifierError)
+    end
+  end
+
   describe "width default vs caller width" do
     # A caller width must REPLACE the w-full default, not stack with it — with
     # both on the element, stylesheet source order (not author intent) decides,

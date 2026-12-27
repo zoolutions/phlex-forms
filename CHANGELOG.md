@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-28
+
+### Fixed
+
+- **`wrapped_input` takes the variants of a bare input**: `f[:email].wrapped_input(:primary)`
+  puts `input-primary` on the `<label class="input">`, and an invalid field puts
+  `input-error` there. Every variant (color, size, `:ghost`) and the error state
+  went to daisyui's label component, which has none of them: the classes were
+  missing in every release, and with daisyui 2.0.2 or later the call raised
+  `DaisyUI::UnknownModifierError` in a Rails app's development and test.
+  `full_width: false` now works on it too.
+- **`f.field :avatar, :file` no longer raises.** The positional type was also
+  handed to the file input as a variant.
+- **`f.Label(:email, "Email", :primary)` no longer raises `ArgumentError`.** The
+  label accepts and ignores variants, in both themes; daisyUI's label has none.
+
 ## [1.0.0] - 2026-12-27
 
 ### Upgrading to 1.0
